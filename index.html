@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Traditional Maori medicines | IELTS Academic Reading</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --bg-body: #f0f4fa; --text-primary: #1a2c3e; --b1-color: #e6b422; --b2-color: #2c9c6e; --c1-color: #d45c8c; --c2-color: #9b59b6; --shadow-sm: 0 12px 30px rgba(0, 0, 0, 0.05); --radius-xl: 28px; --radius-lg: 20px; }
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(145deg, #eef2f9 0%, #e2eaf5 100%); height: 100vh; overflow: hidden; font-size: 0.85rem; }
+        .dashboard { display: flex; height: 100%; width: 100%; }
+        .reading-section { width: 58%; background: rgba(255, 255, 255, 0.96); overflow-y: auto; padding: 1.6rem 2rem; border-radius: 0 var(--radius-xl) var(--radius-xl) 0; box-shadow: 10px 0 30px -10px rgba(0, 0, 0, 0.08); border-right: 1px solid rgba(0, 0, 0, 0.05); }
+        .quiz-section { width: 42%; background: #f9fbfd; overflow-y: auto; padding: 1.6rem 1.5rem; border-left: 1px solid rgba(0, 0, 0, 0.05); }
+        .reading-section::-webkit-scrollbar, .quiz-section::-webkit-scrollbar { width: 6px; }
+        .reading-section::-webkit-scrollbar-track { background: #e9ecef; border-radius: 10px; }
+        .reading-section::-webkit-scrollbar-thumb { background: #b9c4cf; border-radius: 10px; }
+        h1 { font-family: 'Merriweather', serif; font-size: 1.5rem; font-weight: 700; background: linear-gradient(135deg, #1f3b4c, #2c5a6e); background-clip: text; -webkit-background-clip: text; color: transparent; margin-bottom: 0.4rem; }
+        .brand-link { display: inline-flex; align-items: center; gap: 8px; background: #f1f5f9; padding: 5px 14px; border-radius: 60px; font-weight: 500; font-size: 0.75rem; color: #1e5f7a; text-decoration: none; transition: 0.2s; margin-bottom: 1rem; }
+        .brand-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0.5rem 0 1rem; }
+        .legend { display: flex; justify-content: center; gap: 1rem; margin: 0 0 1.4rem 0; position: sticky; top: 0; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); padding: 0.5rem 0.8rem; border-radius: 60px; z-index: 20; }
+        .dot { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 0.7rem; padding: 3px 10px; border-radius: 40px; background: white; }
+        .dot span { width: 10px; height: 10px; border-radius: 20px; display: inline-block; }
+        .v { cursor: pointer; position: relative; display: inline-block; font-weight: 600; border-radius: 10px; padding: 0 2px; transition: background 0.1s; font-size: inherit; }
+        .v.b1 { background: rgba(230, 180, 34, 0.12); border-bottom: 1.5px solid var(--b1-color); }
+        .v.b2 { background: rgba(44, 156, 110, 0.1); border-bottom: 1.5px solid var(--b2-color); }
+        .v.c1 { background: rgba(212, 92, 140, 0.1); border-bottom: 1.5px solid var(--c1-color); }
+        .v.c2 { background: rgba(155, 89, 182, 0.1); border-bottom: 1.5px solid var(--c2-color); }
+        .dynamic-tooltip { position: fixed; z-index: 10000; background: #1e2f3c; color: #f0f3f8; border-radius: 20px; padding: 12px 16px; width: 300px; max-width: 85vw; font-size: 0.75rem; line-height: 1.45; box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3); pointer-events: none; font-family: 'Inter', sans-serif; backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,0.1); }
+        .dynamic-tooltip b { color: #f7d44a; display: block; margin-bottom: 5px; font-size: 0.85rem; }
+        .dynamic-tooltip i { font-size: 0.65rem; color: #bfd7e5; display: inline-block; margin-bottom: 6px; }
+        .dynamic-tooltip .synonym { margin-top: 6px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 5px; color: #b9e6c9; font-size: 0.7rem; }
+        p { font-family: 'Merriweather', serif; font-size: 0.9rem; line-height: 1.65; color: #1f2f3c; margin-bottom: 1.2rem; text-align: justify; }
+        .vocab-table { width: 100%; border-collapse: collapse; margin: 2rem 0 1rem; background: white; border-radius: 24px; overflow: hidden; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06); font-size: 0.75rem; }
+        .vocab-table th { background: linear-gradient(135deg, #1f3e48 0%, #2c5a6e 100%); color: white; padding: 12px 10px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        .vocab-table td { padding: 10px 10px; border-bottom: 1px solid #eef2f8; transition: background 0.2s ease; }
+        .vocab-table tr:hover td { background: #f8fbfe; }
+        .word-cell { font-weight: 700; }
+        .level-badge { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 0.65rem; font-weight: 600; margin-left: 6px; }
+        .quiz-card { background: white; border-radius: 22px; margin-bottom: 22px; padding: 1rem 1.2rem; border: 1px solid #eef2f8; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.02); transition: all 0.2s ease; }
+        .opt { display: block; width: 100%; text-align: left; padding: 10px 14px; margin: 6px 0; background: #ffffff; border: 1.5px solid #e2e9f0; border-radius: 50px; font-weight: 500; font-size: 0.8rem; cursor: pointer; transition: 0.2s; }
+        .opt:hover:not(:disabled) { background: #eef6fc; border-color: #7fbbd3; transform: scale(0.98); }
+        .correct { background: #d9f0e3 !important; border-color: #2c9c6e !important; }
+        .wrong { background: #ffe6ea !important; border-color: #e06c7c !important; }
+        .explanation { margin-top: 0.8rem; background: #f2f6f9; border-radius: 18px; padding: 10px 14px; font-size: 0.75rem; border-left: 4px solid #2c9c6e; display: none; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+        .score-area { background: linear-gradient(105deg, #1f3e48 0%, #17323b 100%); border-radius: 40px; padding: 8px 16px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; color: white; font-weight: 600; font-size: 0.8rem; }
+        .reset-quiz { background: rgba(255,255,245,0.2); border: none; color: white; border-radius: 40px; padding: 5px 14px; cursor: pointer; font-size: 0.7rem; transition: 0.2s; }
+        .reset-quiz:hover { background: rgba(255,255,245,0.35); transform: scale(0.96); }
+        .quiz-header-brand { background: #eef2f9; border-radius: 40px; padding: 8px 15px; margin-bottom: 18px; text-align: center; font-size: 0.8rem; font-weight: 500; display: inline-block; width: 100%; }
+        .section-title { font-size: 1rem; font-weight: 700; margin: 20px 0 10px; padding-bottom: 5px; border-bottom: 2px solid var(--b2-color); color: #1f3e48; }
+        .matching-grid { display: flex; flex-direction: column; gap: 12px; margin: 15px 0; }
+        .match-row { display: flex; flex-direction: column; background: #f8fafc; padding: 8px 12px; border-radius: 16px; }
+        .match-row-header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .match-word { font-weight: 700; width: 100px; color: #1e5f7a; }
+        .match-select { flex: 1; padding: 8px 12px; border-radius: 40px; border: 1.5px solid #e2e9f0; background: white; font-size: 0.8rem; cursor: pointer; }
+        .match-detail { margin-top: 8px; padding: 8px; background: #eef2f9; border-radius: 12px; font-size: 0.7rem; display: none; }
+        .match-detail.show { display: block; }
+        .matching-submit { background: #2c9c6e; color: white; border: none; padding: 8px 20px; border-radius: 40px; margin-top: 10px; cursor: pointer; font-weight: 600; transition: 0.2s; }
+        @media (max-width: 950px) { .dashboard { flex-direction: column; } .reading-section, .quiz-section { width: 100%; height: 50%; border-radius: 0; } body { overflow: auto; height: auto; } .dashboard { height: auto; } }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="reading-section">
+        <div style="text-align:center;">
+            <h1><i class="fas fa-leaf"></i> Traditional Maori medicines</h1>
+            <div class="brand-group">
+                <a href="https://www.facebook.com/nvtielts/" class="brand-link" target="_blank"><i class="fas fa-graduation-cap"></i> IELTS VĂN THẮNG - Academic Hub</a>
+            </div>
+        </div>
+        <div class="legend">
+            <div class="dot"><span style="background: var(--b1-color);"></span> B1 (Intermediate)</div>
+            <div class="dot"><span style="background: var(--b2-color);"></span> B2 (Upper-Int)</div>
+            <div class="dot"><span style="background: var(--c1-color);"></span> C1 (Advanced)</div>
+            <div class="dot"><span style="background: var(--c2-color);"></span> C2 (Proficient)</div>
+        </div>
+
+        <!-- READING PASSAGE: Traditional Maori medicines with all requested highlights -->
+        <p>The Maori are the <span class="v b2" data-word="indigenous" data-level="b2">indigenous</span> people of the islands of New Zealand. Their traditional medicine, which is believed to date back as far as the 13th century, was a system of <span class="v b2" data-word="healing" data-level="b2">healing</span> that was passed down through the generations <span class="v b2" data-word="orally" data-level="b2">orally</span>. It <span class="v b2" data-word="comprised" data-level="b2">comprised</span> <span class="v b2" data-word="diverse" data-level="b2">diverse</span> practices and placed an <span class="v b2" data-word="emphasis" data-level="b2">emphasis</span> on the <span class="v b2" data-word="spiritual" data-level="b2">spiritual</span> dimension of health. Its practice included <span class="v b2" data-word="remedies" data-level="b2">remedies</span> made from <span class="v b1" data-word="herbs" data-level="b1">herbs</span>, and physical <span class="v b2" data-word="therapies" data-level="b2">therapies</span> such as massage to <span class="v b2" data-word="relieve" data-level="b2">relieve</span> <span class="v b2" data-word="discomfort" data-level="b2">discomfort</span> in the muscles and bones.</p>
+        <p>Maori systems for treating illness were well developed before European arrived in New Zealand in the late 1700s: they had quite detailed knowledge of <span class="v b2" data-word="anatomy" data-level="b2">anatomy</span> and recognition of the healing <span class="v b2" data-word="properties" data-level="b2">properties</span> of various plants. When Europeans first visited New Zealand, the average age of death for Maori adults was around 30. However, <span class="v b2" data-word="apart from" data-level="b2">apart from</span> this, the people were fit and healthy, and <span class="v b2" data-word="troubled" data-level="b2">troubled</span> by few diseases.</p>
+        <p>Illness was often seen as <span class="v b2" data-word="spiritually" data-level="b2">spiritually</span> based. Maori saw themselves as <span class="v b2" data-word="guardians" data-level="b2">guardians</span> of the earth, and the focus of their existence was to remain at one with the natural and <span class="v c1" data-word="supernatural" data-level="c1">supernatural</span> world. Rather than a medical problem, sickness was often viewed as a <span class="v b2" data-word="symptom" data-level="b2">symptom</span> of <span class="v c1" data-word="disharmony" data-level="c1">disharmony</span> with nature.</p>
+        <p>In Maori culture, illnesses were divided into diseases of the gods (<span class="v c1" data-word="mate atua" data-level="c1">mate atua</span>) and physical diseases (<span class="v c1" data-word="mate tangata" data-level="c1">mate tangata</span>). Diseases sent by the gods were often <span class="v b2" data-word="attributed" data-level="b2">attributed</span> to attacks by <span class="v b2" data-word="evil spirits" data-level="b2">evil spirits</span>, because the person had broken a <span class="v b2" data-word="religious" data-level="b2">religious</span> rule. For instance, for Maori, places where people had died, or places where their <span class="v b2" data-word="ancestors" data-level="b2">ancestors</span> were <span class="v b1" data-word="buried" data-level="b1">buried</span> were <span class="v b2" data-word="sacred" data-level="b2">sacred</span>, so if someone took food from a river where someone had died, or took a stick from a tree that had held their ancestor's bones and placed it on a cooking fire, it was believed that the gods could <span class="v b2" data-word="punish" data-level="b2">punish</span> them for their <span class="v c1" data-word="disrespectful" data-level="c1">disrespectful</span> acts by making them sick.</p>
+        <p>More than 200 plants were used <span class="v b2" data-word="medicinally" data-level="b2">medicinally</span> by Maori. The <span class="v b1" data-word="leaves" data-level="b1">leaves</span> of the flax plant were used to treat skin <span class="v b2" data-word="infections" data-level="b2">infections</span> and food <span class="v b2" data-word="poisoning" data-level="b2">poisoning</span>, and the hard part of the leaf was also used as a <span class="v b1" data-word="splint" data-level="b1">splint</span> or brace for broken bones and injured backs. Flax fibers were used along with a sharpened stick to sew up bad <span class="v b1" data-word="cuts" data-level="b1">cuts</span>. The <span class="v b1" data-word="bark" data-level="b1">bark</span> and leaves of the pepper tree were used to <span class="v b2" data-word="heal" data-level="b2">heal</span> <span class="v b2" data-word="cuts" data-level="b2">cuts</span>, <span class="v b2" data-word="wounds" data-level="b2">wounds</span> and stomach pain. People who had toothache were <span class="v b2" data-word="instructed" data-level="b2">instructed</span> to chew the leaves of this same tree, and this was found to be of <span class="v b2" data-word="considerable" data-level="b2">considerable</span> benefit. The pepper tree was also used in vapor baths to treat people with painful joints.</p>
+        <p><span class="v b2" data-word="Colonization" data-level="b2">Colonization</span> by Europeans in the 1800s had a <span class="v b2" data-word="significant" data-level="b2">significant</span> effect on traditional Maori healing. Europeans brought many new diseases with them which Maori healers had limited ability to <span class="v b2" data-word="combat" data-level="b2">combat</span>. Though Western medicine was also <span class="v b2" data-word="relatively" data-level="b2">relatively</span> <span class="v b2" data-word="ineffectual" data-level="b2">ineffectual</span> at the time, this failure still strongly affected Maori confidence in their healers. Some western <span class="v b2" data-word="missionaries" data-level="b2">missionaries</span> <span class="v b2" data-word="attributed" data-level="b2">attributed</span> the spread of disease to the fact the Maori did not believe in Christianity, and as Maori healers appeared powerless, many Maori accepted this explanation and turned to Christianity. Over time the schools of higher learning which trained healers started to close and the tradition of the Maori healer <span class="v b2" data-word="declined" data-level="b2">declined</span>.</p>
+        <p>From the late 20th century, there was renewed Maori interest in their traditional medicine. This was due to several factors. There was a <span class="v b2" data-word="resurgence" data-level="b2">resurgence</span> of all aspects of Maori culture in New Zealand. Furthermore, people started to be less trusting of Western medicine — <span class="v b2" data-word="statistics" data-level="b2">statistics</span> from the 1970s came out <span class="v b2" data-word="revealing" data-level="b2">revealing</span> that Maori health continued to be poorer than that of other New Zealanders. There were also problems with <span class="v b2" data-word="access" data-level="b2">access</span> to health care for Maori. Additionally, there is still a <span class="v c1" data-word="perceived" data-level="c1">perceived</span> lack of a spiritual dimension in Western health services today.</p>
+        <p>Although Maori today largely accepted Western <span class="v b2" data-word="concepts" data-level="b2">concepts</span> of health and illness, and use the <span class="v b2" data-word="mainstream" data-level="b2">mainstream</span> health system, there is <span class="v b2" data-word="significant" data-level="b2">significant</span> demand for traditional medicine. This is true for <span class="v b2" data-word="unusual" data-level="b2">unusual</span> illnesses, or those that fail to <span class="v b2" data-word="respond" data-level="b2">respond</span> to standard medical treatment, but also for common <span class="v b2" data-word="ailments" data-level="b2">ailments</span> such as the cold and influenza.</p>
+        <p>Today's healers differ <span class="v b2" data-word="significantly" data-level="b2">significantly</span> from those of old times. Training is highly <span class="v b2" data-word="variable" data-level="b2">variable</span>, usually informal, and often less <span class="v c1" data-word="tribally bound" data-level="c1">tribally bound</span> than the <span class="v c1" data-word="rigorous" data-level="c1">rigorous</span> education of the traditional houses of higher learning. Many modern healers work in urban clinics, some alongside <span class="v b2" data-word="mainstream" data-level="b2">mainstream</span> health professionals. They <span class="v b2" data-word="experiment" data-level="b2">experiment</span>, <span class="v b2" data-word="incorporating" data-level="b2">incorporating</span> knowledge from Western and other medical systems. As a result, their modern day work has no standard system of <span class="v b2" data-word="diagnosis" data-level="b2">diagnosis</span> or widespread agreement about treatments. Despite this, many healers are recognized as having knowledge and ability that has been passed down from their ancestors. The Maori language is also seen as important by many of those receiving treatment.</p>
+
+        <table class="vocab-table" id="vocab-table">
+            <thead>汽<th>📖 Word</th><th>🔊 IPA</th><th>🇻🇳 Meaning</th><th>🔁 Synonym(s)</th></tr>
+            </thead>
+            <tbody id="vocab-table-body"></tbody>
+        </table>
+    </div>
+
+    <div class="quiz-section">
+        <div class="score-area">
+            <span><i class="fas fa-trophy"></i> MASTERY SCORE</span>
+            <span class="score-badge" id="scoreDisplay">0 / 44</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+        </div>
+        <div class="quiz-header-brand">
+            <i class="fas fa-chalkboard-teacher"></i> <strong>IELTS VĂN THẮNG - Academic Hub</strong> — <a href="https://www.facebook.com/nvtielts/" target="_blank">facebook.com/nvtielts</a>
+        </div>
+        <h1 style="font-size: 1.3rem; margin-bottom: 0.3rem;"><i class="fas fa-question-circle"></i> Vocabulary & Comprehension Quiz</h1>
+        <div id="quiz-container"></div>
+    </div>
+</div>
+
+<script>
+    // ========== VOCABULARY DATABASE (Maori context, includes all new words) ==========
+    const vocabulary = [
+        { w: "indigenous", lvl: "b2", en: "native to a place", vn: "Bản địa", syn: "native, autochthonous", ipa: "/ɪnˈdɪdʒ.ɪ.nəs/" },
+        { w: "healing", lvl: "b2", en: "process of becoming healthy", vn: "Chữa lành", syn: "curing, recovery", ipa: "/ˈhiː.lɪŋ/" },
+        { w: "orally", lvl: "b2", en: "spoken rather than written", vn: "Bằng miệng", syn: "verbally, by word of mouth", ipa: "/ˈɔː.rə.li/" },
+        { w: "comprised", lvl: "b2", en: "consisted of", vn: "Bao gồm", syn: "included, contained", ipa: "/kəmˈpraɪzd/" },
+        { w: "diverse", lvl: "b2", en: "varied, showing great variety", vn: "Đa dạng", syn: "varied, assorted", ipa: "/daɪˈvɜːs/" },
+        { w: "emphasis", lvl: "b2", en: "special importance", vn: "Sự nhấn mạnh", syn: "stress, priority", ipa: "/ˈem.fə.sɪs/" },
+        { w: "spiritual", lvl: "b2", en: "relating to the soul", vn: "Thuộc tinh thần", syn: "religious, sacred", ipa: "/ˈspɪr.ɪ.tʃu.əl/" },
+        { w: "remedies", lvl: "b2", en: "treatments to cure", vn: "Phương thuốc", syn: "cures, therapies", ipa: "/ˈrem.ə.diz/" },
+        { w: "herbs", lvl: "b1", en: "plants used for medicine/flavor", vn: "Thảo mộc", syn: "botanicals, spices", ipa: "/hɜːbz/" },
+        { w: "therapies", lvl: "b2", en: "treatments for illness", vn: "Liệu pháp", syn: "treatments, remedies", ipa: "/ˈθer.ə.piz/" },
+        { w: "relieve", lvl: "b2", en: "reduce pain or discomfort", vn: "Làm giảm", syn: "alleviate, ease", ipa: "/rɪˈliːv/" },
+        { w: "discomfort", lvl: "b2", en: "slight pain or unease", vn: "Khó chịu", syn: "soreness, irritation", ipa: "/dɪsˈkʌm.fət/" },
+        { w: "anatomy", lvl: "b2", en: "body structure", vn: "Giải phẫu", syn: "physique, morphology", ipa: "/əˈnæt.ə.mi/" },
+        { w: "properties", lvl: "b2", en: "characteristics", vn: "Đặc tính", syn: "qualities, attributes", ipa: "/ˈprɒp.ə.tiz/" },
+        { w: "apart from", lvl: "b2", en: "except for, besides", vn: "Ngoại trừ", syn: "except, aside from", ipa: "phrase" },
+        { w: "troubled", lvl: "b2", en: "affected by problems", vn: "Gặp rắc rối", syn: "bothered, afflicted", ipa: "/ˈtrʌb.əld/" },
+        { w: "guardians", lvl: "b2", en: "protectors", vn: "Người bảo vệ", syn: "caretakers, custodians", ipa: "/ˈɡɑː.di.ənz/" },
+        { w: "supernatural", lvl: "c1", en: "beyond natural laws", vn: "Siêu nhiên", syn: "paranormal, mystical", ipa: "/ˌsuː.pəˈnætʃ.ər.əl/" },
+        { w: "symptom", lvl: "b2", en: "sign of illness", vn: "Triệu chứng", syn: "indication, manifestation", ipa: "/ˈsɪmp.təm/" },
+        { w: "disharmony", lvl: "c1", en: "lack of harmony", vn: "Sự bất hòa", syn: "conflict, discord", ipa: "/dɪsˈhɑː.mə.ni/" },
+        { w: "attributed", lvl: "b2", en: "credited to a cause", vn: "Quy cho", syn: "ascribed, assigned", ipa: "/əˈtrɪb.juː.tɪd/" },
+        { w: "evil spirits", lvl: "b2", en: "malevolent supernatural beings", vn: "Tà linh", syn: "demons, malevolent entities", ipa: "phrase" },
+        { w: "religious", lvl: "b2", en: "relating to faith", vn: "Tôn giáo", syn: "spiritual, sacred", ipa: "/rɪˈlɪdʒ.əs/" },
+        { w: "ancestors", lvl: "b2", en: "forefathers", vn: "Tổ tiên", syn: "forebears, predecessors", ipa: "/ˈæn.ses.təz/" },
+        { w: "buried", lvl: "b1", en: "placed in a grave", vn: "Chôn cất", syn: "interred, entombed", ipa: "/ˈber.id/" },
+        { w: "sacred", lvl: "b2", en: "holy, worthy of respect", vn: "Linh thiêng", syn: "holy, revered", ipa: "/ˈseɪ.krɪd/" },
+        { w: "punish", lvl: "b2", en: "inflict penalty", vn: "Trừng phạt", syn: "discipline, penalize", ipa: "/ˈpʌn.ɪʃ/" },
+        { w: "disrespectful", lvl: "c1", en: "showing lack of respect", vn: "Thiếu tôn trọng", syn: "insolent, rude", ipa: "/ˌdɪs.rɪˈspekt.fəl/" },
+        { w: "medicinally", lvl: "b2", en: "for healing purposes", vn: "Theo cách dược liệu", syn: "therapeutically", ipa: "/məˈdɪs.ɪ.nə.li/" },
+        { w: "leaves", lvl: "b1", en: "flat parts of a plant", vn: "Lá cây", syn: "foliage, fronds", ipa: "/liːvz/" },
+        { w: "infections", lvl: "b2", en: "diseases caused by germs", vn: "Nhiễm trùng", syn: "contaminations, illnesses", ipa: "/ɪnˈfek.ʃənz/" },
+        { w: "poisoning", lvl: "b2", en: "harm caused by poison", vn: "Ngộ độc", syn: "toxicity, contamination", ipa: "/ˈpɔɪ.zən.ɪŋ/" },
+        { w: "splint", lvl: "b1", en: "support for broken bone", vn: "Nẹp", syn: "brace, support", ipa: "/splɪnt/" },
+        { w: "cuts", lvl: "b1", en: "open wounds from sharp objects", vn: "Vết cắt", syn: "lacerations, gashes", ipa: "/kʌts/" },
+        { w: "bark", lvl: "b1", en: "outer layer of tree", vn: "Vỏ cây", syn: "rind, cortex", ipa: "/bɑːk/" },
+        { w: "heal", lvl: "b2", en: "become healthy again", vn: "Lành, chữa lành", syn: "cure, mend", ipa: "/hiːl/" },
+        { w: "wounds", lvl: "b2", en: "injuries", vn: "Vết thương", syn: "injuries, lesions", ipa: "/wuːndz/" },
+        { w: "instructed", lvl: "b2", en: "told to do something", vn: "Hướng dẫn", syn: "directed, ordered", ipa: "/ɪnˈstrʌk.tɪd/" },
+        { w: "considerable", lvl: "b2", en: "great in amount", vn: "Đáng kể", syn: "substantial, sizable", ipa: "/kənˈsɪd.ər.ə.bəl/" },
+        { w: "colonization", lvl: "b2", en: "settling and controlling", vn: "Sự thuộc địa", syn: "settlement, occupation", ipa: "/ˌkɒl.ə.naɪˈzeɪ.ʃən/" },
+        { w: "significant", lvl: "b2", en: "important, notable", vn: "Đáng kể", syn: "major, crucial", ipa: "/sɪɡˈnɪf.ɪ.kənt/" },
+        { w: "combat", lvl: "b2", en: "fight against", vn: "Chống lại", syn: "fight, oppose", ipa: "/ˈkɒm.bæt/" },
+        { w: "relatively", lvl: "b2", en: "in comparison", vn: "Tương đối", syn: "comparatively, somewhat", ipa: "/ˈrel.ə.tɪv.li/" },
+        { w: "ineffectual", lvl: "b2", en: "not producing effect", vn: "Không hiệu quả", syn: "ineffective, futile", ipa: "/ˌɪn.ɪˈfek.tʃu.əl/" },
+        { w: "missionaries", lvl: "b2", en: "religious teachers", vn: "Nhà truyền giáo", syn: "evangelists, preachers", ipa: "/ˈmɪʃ.ən.er.iz/" },
+        { w: "declined", lvl: "b2", en: "decreased", vn: "Suy giảm", syn: "diminished, waned", ipa: "/dɪˈklaɪnd/" },
+        { w: "resurgence", lvl: "b2", en: "renewed growth", vn: "Sự hồi sinh", syn: "revival, comeback", ipa: "/rɪˈsɜː.dʒəns/" },
+        { w: "statistics", lvl: "b2", en: "numerical data", vn: "Thống kê", syn: "figures, data", ipa: "/stəˈtɪs.tɪks/" },
+        { w: "revealing", lvl: "b2", en: "showing or disclosing", vn: "Tiết lộ", syn: "disclosing, exposing", ipa: "/rɪˈviː.lɪŋ/" },
+        { w: "access", lvl: "b2", en: "ability to use", vn: "Tiếp cận", syn: "entry, availability", ipa: "/ˈæk.ses/" },
+        { w: "perceived", lvl: "c1", en: "understood or regarded", vn: "Được nhận thức", syn: "noticed, observed", ipa: "/pəˈsiːvd/" },
+        { w: "concepts", lvl: "b2", en: "abstract ideas", vn: "Khái niệm", syn: "notions, ideas", ipa: "/ˈkɒn.septs/" },
+        { w: "mainstream", lvl: "b2", en: "conventional, dominant", vn: "Dòng chính", syn: "normal, conventional", ipa: "/ˈmeɪn.striːm/" },
+        { w: "unusual", lvl: "b2", en: "rare, uncommon", vn: "Bất thường", syn: "exceptional, odd", ipa: "/ʌnˈjuː.ʒu.əl/" },
+        { w: "respond", lvl: "b2", en: "react positively", vn: "Phản ứng", syn: "react, reply", ipa: "/rɪˈspɒnd/" },
+        { w: "ailments", lvl: "b2", en: "minor illnesses", vn: "Bệnh tật", syn: "disorders, sicknesses", ipa: "/ˈeɪl.mənts/" },
+        { w: "significantly", lvl: "b2", en: "to a great extent", vn: "Đáng kể", syn: "markedly, notably", ipa: "/sɪɡˈnɪf.ɪ.kənt.li/" },
+        { w: "variable", lvl: "b2", en: "changeable", vn: "Biến đổi", syn: "fluctuating, inconsistent", ipa: "/ˈveə.ri.ə.bəl/" },
+        { w: "tribally bound", lvl: "c1", en: "closely connected to a tribe", vn: "Gắn bó với bộ lạc", syn: "clan-based, ethnically tied", ipa: "phrase" },
+        { w: "rigorous", lvl: "c1", en: "thorough and strict", vn: "Nghiêm ngặt", syn: "meticulous, demanding", ipa: "/ˈrɪɡ.ər.əs/" },
+        { w: "experiment", lvl: "b2", en: "try new ideas", vn: "Thử nghiệm", syn: "test, trial", ipa: "/ɪkˈsper.ɪ.ment/" },
+        { w: "incorporating", lvl: "b2", en: "including as part", vn: "Kết hợp", syn: "integrating, merging", ipa: "/ɪnˈkɔː.pə.reɪ.tɪŋ/" },
+        { w: "diagnosis", lvl: "b2", en: "identification of illness", vn: "Chẩn đoán", syn: "analysis, identification", ipa: "/ˌdaɪ.əɡˈnəʊ.sɪs/" }
+    ];
+
+    // Build vocab table
+    const tbody = document.getElementById("vocab-table-body");
+    vocabulary.forEach(item => {
+        const levelBadge = `<span class="level-badge" style="background:var(--${item.lvl}-color); color:white;">${item.lvl.toUpperCase()}</span>`;
+        tbody.innerHTML += `<tr><td class="word-cell"><b style="color:var(--${item.lvl}-color)">${item.w}</b> ${levelBadge}</td><td><i>${item.ipa}</i></td><td><b>${item.vn}</b></td><td>${item.syn}</td></tr>`;
+    });
+
+    // Tooltip logic
+    let activeTooltip = null, hideTimeout = null;
+    function getTooltipContent(wordKey) {
+        const entry = vocabulary.find(v => v.w.toLowerCase() === wordKey.toLowerCase());
+        if (entry) {
+            return `<b>📌 ${entry.w} (${entry.lvl.toUpperCase()})</b>
+                    <i>${entry.ipa}</i><br>
+                    🇬🇧 ${entry.en}<br>
+                    🇻🇳 ${entry.vn}<br>
+                    <div class="synonym">🔁 Synonyms: ${entry.syn}</div>`;
+        } else {
+            return `<b>🔍 ${wordKey}</b><br>Meaning: not found in main list, but important context.`;
+        }
+    }
+    function createTooltip(content, target) {
+        const rect = target.getBoundingClientRect();
+        const div = document.createElement('div');
+        div.className = 'dynamic-tooltip';
+        div.innerHTML = content;
+        document.body.appendChild(div);
+        const tr = div.getBoundingClientRect();
+        let top = rect.top - tr.height - 10, left = rect.left + rect.width/2 - tr.width/2;
+        if (top < 10) top = rect.bottom + 10;
+        if (left < 10) left = 10;
+        if (left + tr.width > window.innerWidth - 10) left = window.innerWidth - tr.width - 10;
+        div.style.top = `${top}px`; div.style.left = `${left}px`;
+        return div;
+    }
+    function showTooltip(e) {
+        const target = e.currentTarget;
+        const word = target.getAttribute('data-word');
+        if (!word) return;
+        const html = getTooltipContent(word);
+        if (hideTimeout) clearTimeout(hideTimeout);
+        if (activeTooltip) activeTooltip.remove();
+        activeTooltip = createTooltip(html, target);
+    }
+    function hideTooltip() {
+        if (hideTimeout) clearTimeout(hideTimeout);
+        hideTimeout = setTimeout(() => { if(activeTooltip){ activeTooltip.remove(); activeTooltip=null; } }, 150);
+    }
+    document.querySelectorAll('.v').forEach(el => {
+        el.addEventListener('mouseenter', showTooltip);
+        el.addEventListener('mouseleave', hideTooltip);
+        const word = el.getAttribute('data-word');
+        if(word) {
+            el.addEventListener('click', (e) => {
+                e.stopPropagation();
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(word);
+                utterance.lang = 'en-GB';
+                window.speechSynthesis.speak(utterance);
+            });
+        }
+    });
+
+    // ========== QUIZ DATA (Definition, fill-in, matching, phrase) ==========
+    const part1_def = [
+        { q: "What does 'indigenous' mean?", correct: "Native to a place", opts: ["Foreign","Native to a place","Modern","Urban"] },
+        { q: "A 'remedy' is a:", correct: "Treatment to cure", opts: ["Disease","Treatment to cure","Symptom","Doctor"] },
+        { q: "The term 'spiritual' relates to:", correct: "Soul or religion", opts: ["Body","Soul or religion","Money","Nature"] },
+        { q: "'Colonization' refers to:", correct: "Settling and controlling", opts: ["Independence","Settling and controlling","Tourism","Exploration"] },
+        { q: "If something is 'significant', it is:", correct: "Important", opts: ["Small","Important","Insignificant","Rare"] },
+        { q: "'Resurgence' means:", correct: "Renewed growth", opts: ["Decline","Renewed growth","Stagnation","Disappearance"] },
+        { q: "'Access' to healthcare means:", correct: "Ability to use services", opts: ["Cost","Ability to use services","Distance","Refusal"] },
+        { q: "A 'symptom' is a:", correct: "Sign of illness", opts: ["Cause","Cure","Sign of illness","Doctor"] },
+        { q: "'Mainstream' means:", correct: "Conventional, dominant", opts: ["Unusual","Conventional, dominant","Obsolete","Rare"] },
+        { q: "'Diagnosis' is:", correct: "Identification of illness", opts: ["Treatment","Identification of illness","Prevention","Symptom"] }
+    ];
+    const part2_fill = [
+        { q: "Maori were the ________ people of New Zealand.", correct: "indigenous", opts: ["foreign","indigenous","modern","urban"] },
+        { q: "Their knowledge was passed down ________ through generations.", correct: "orally", opts: ["written","orally","secretly","quickly"] },
+        { q: "Traditional healing ________ diverse practices and spiritual elements.", correct: "comprised", opts: ["excluded","comprised","ignored","rejected"] },
+        { q: "The pepper tree leaves were used to ________ toothache.", correct: "soothe", opts: ["worsen","soothe","ignore","cause"] },
+        { q: "European ________ brought many new diseases.", correct: "colonization", opts: ["peace","colonization","trade","tourism"] },
+        { q: "There was a ________ of Maori culture in the late 20th century.", correct: "resurgence", opts: ["decline","resurgence","disappearance","stagnation"] },
+        { q: "Many Maori today still use traditional ________ for common ailments.", correct: "remedies", opts: ["doctors","remedies","hospitals","surgery"] },
+        { q: "Healers now ________ with knowledge from different systems.", correct: "experiment", opts: ["reject","experiment","avoid","limit"] },
+        { q: "The ________ of illness was often spiritually based.", correct: "symptom", opts: ["cure","symptom","medicine","prevention"] },
+        { q: "Western medicine was relatively ________ at the time.", correct: "ineffectual", opts: ["effective","ineffectual","powerful","successful"] }
+    ];
+    const matchingPairs = [
+        { word: "indigenous", definition: "native" }, { word: "remedy", definition: "cure" },
+        { word: "spiritual", definition: "religious" }, { word: "ancestors", definition: "forefathers" },
+        { word: "colonization", definition: "settlement" }, { word: "resurgence", definition: "revival" },
+        { word: "diagnosis", definition: "identification" }, { word: "ailment", definition: "illness" },
+        { word: "guardian", definition: "protector" }, { word: "symptom", definition: "indication" }
+    ];
+    const part4_phrases = [
+        { q: "The phrase 'passed down orally' means:", correct: "Transmitted by speaking", opts: ["Written in books","Transmitted by speaking","Learned from machines","Ignored"] },
+        { q: "'Remain at one with nature' suggests:", correct: "Live in harmony", opts: ["Fight nature","Live in harmony","Dominate nature","Avoid nature"] }
+    ];
+
+    let part1Items = part1_def.map((item, idx) => ({ type: "mcq", id: idx, q: item.q, correct: item.correct, opts: [...item.opts], answered: false }));
+    let part2Items = part2_fill.map((item, idx) => ({ type: "mcq", id: idx, q: item.q, correct: item.correct, opts: [...item.opts], answered: false }));
+    let part4Items = part4_phrases.map((item, idx) => ({ type: "mcq", id: idx, q: item.q, correct: item.correct, opts: [...item.opts], answered: false }));
+    let matchingSelections = new Array(matchingPairs.length).fill("");
+    let matchingSubmitted = false, matchingScore = 0, mcqCorrect = 0;
+    let totalMCQs = part1_def.length + part2_fill.length + part4_phrases.length;
+    let totalPossible = totalMCQs + matchingPairs.length;
+
+    function formatVocabDetails(word) {
+        const info = vocabulary.find(v => v.w.toLowerCase() === word.toLowerCase()) || { en: word, vn: "", syn: "—", ipa: "—" };
+        return `<div style="margin-top:6px; border-top:1px solid #e2e9f0; padding-top:6px;"><strong>📖 ${word}</strong><br>🇬🇧 ${info.en}<br>🇻🇳 ${info.vn}<br>🔊 ${info.ipa}<br>🔁 ${info.syn}</div>`;
+    }
+
+    function handleMCQ(item, selected, btn, card, expDiv) {
+        if (item.answered) return;
+        item.answered = true;
+        const isCorrect = (selected === item.correct);
+        if (isCorrect) { btn.classList.add('correct'); mcqCorrect++; }
+        else { btn.classList.add('wrong'); card.querySelectorAll('.opt').forEach(b => { if (b.innerText === item.correct) b.classList.add('correct'); }); }
+        card.querySelectorAll('.opt').forEach(b => b.disabled = true);
+        let explanationHtml = `<div><strong>${isCorrect ? '✅ Correct!' : '❌ Incorrect!'}</strong></div><div><strong>Your choice:</strong> ${selected}${formatVocabDetails(selected)}</div>`;
+        if (!isCorrect) {
+            explanationHtml += `<div style="margin-top:10px;"><strong>✔ Correct answer:</strong> ${item.correct}${formatVocabDetails(item.correct)}</div>`;
+        }
+        expDiv.innerHTML = explanationHtml;
+        expDiv.style.display = 'block';
+        updateTotalScore();
+    }
+
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        container.innerHTML = '';
+        function renderMCQSection(title, items, startNum) {
+            const titleDiv = document.createElement('div');
+            titleDiv.className = 'section-title';
+            titleDiv.innerHTML = `<i class="fas fa-list-ul"></i> ${title}`;
+            container.appendChild(titleDiv);
+            items.forEach((item, idx) => {
+                const card = document.createElement('div');
+                card.className = 'quiz-card';
+                const qP = document.createElement('p');
+                qP.style.fontWeight = "600"; qP.style.fontSize = "0.85rem";
+                qP.innerHTML = `<b>${startNum + idx}. ${item.q}</b>`;
+                card.appendChild(qP);
+                const optsDiv = document.createElement('div');
+                const expDiv = document.createElement('div');
+                expDiv.className = 'explanation';
+                item.opts.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.className = 'opt';
+                    btn.innerText = opt;
+                    btn.onclick = () => handleMCQ(item, opt, btn, card, expDiv);
+                    optsDiv.appendChild(btn);
+                });
+                card.appendChild(optsDiv);
+                card.appendChild(expDiv);
+                container.appendChild(card);
+            });
+        }
+        renderMCQSection("📖 PART 1: Definition (Key Terms)", part1Items, 1);
+        renderMCQSection("✍️ PART 2: Fill in the Blank", part2Items, part1Items.length+1);
+        const matchTitle = document.createElement('div');
+        matchTitle.className = 'section-title';
+        matchTitle.innerHTML = `<i class="fas fa-puzzle-piece"></i> 🔗 PART 3: Matching (Word–Definition)`;
+        container.appendChild(matchTitle);
+        const matchCard = document.createElement('div');
+        matchCard.className = 'quiz-card';
+        const grid = document.createElement('div');
+        grid.className = 'matching-grid';
+        const shuffledMatches = [...matchingPairs];
+        for (let i = shuffledMatches.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [shuffledMatches[i], shuffledMatches[j]] = [shuffledMatches[j], shuffledMatches[i]]; }
+        shuffledMatches.forEach((pair) => {
+            const originalIndex = matchingPairs.findIndex(p => p.word === pair.word);
+            const row = document.createElement('div'); row.className = 'match-row';
+            const headerDiv = document.createElement('div'); headerDiv.className = 'match-row-header';
+            const wordSpan = document.createElement('span'); wordSpan.className = 'match-word';
+            wordSpan.innerHTML = `<strong>${pair.word}</strong>`;
+            const select = document.createElement('select'); select.className = 'match-select';
+            select.innerHTML = `<option value="">-- Select meaning --</option>`;
+            matchingPairs.forEach(defItem => { select.innerHTML += `<option value="${defItem.definition}">${defItem.definition}</option>`; });
+            if (matchingSubmitted) select.disabled = true;
+            if (matchingSelections[originalIndex]) select.value = matchingSelections[originalIndex];
+            select.addEventListener('change', (e) => { if (!matchingSubmitted) matchingSelections[originalIndex] = e.target.value; });
+            headerDiv.appendChild(wordSpan); headerDiv.appendChild(select); row.appendChild(headerDiv);
+            const detailDiv = document.createElement('div'); detailDiv.className = 'match-detail'; row.appendChild(detailDiv);
+            grid.appendChild(row);
+        });
+        matchCard.appendChild(grid);
+        const submitBtn = document.createElement('button');
+        submitBtn.innerText = matchingSubmitted ? "✔ Matching Completed" : "Submit Matching";
+        submitBtn.className = 'matching-submit';
+        if (matchingSubmitted) submitBtn.disabled = true;
+        submitBtn.onclick = () => {
+            if (matchingSubmitted) return;
+            matchingSubmitted = true; matchingScore = 0;
+            const rows = grid.querySelectorAll('.match-row');
+            rows.forEach((row, idx) => {
+                const select = row.querySelector('.match-select');
+                const selectedDef = select.value;
+                const wordSpan = row.querySelector('.match-word strong').innerText;
+                const originalPair = matchingPairs.find(p => p.word === wordSpan);
+                const detailDiv = row.querySelector('.match-detail');
+                const vocabInfo = vocabulary.find(v => v.w.toLowerCase() === originalPair.word.toLowerCase()) || { en: originalPair.word, vn: "", syn: "—", ipa: "—" };
+                if (selectedDef === originalPair.definition) { matchingScore++; detailDiv.innerHTML = `<i class="fas fa-check-circle" style="color:#2c9c6e;"></i> ✅ Correct! <b>${originalPair.word}</b> → ${originalPair.definition}<br>📖 ${vocabInfo.en}<br>🇻🇳 ${vocabInfo.vn}<br>🔊 ${vocabInfo.ipa}<br>🔁 ${vocabInfo.syn}`; }
+                else { detailDiv.innerHTML = `<i class="fas fa-times-circle" style="color:#d45c8c;"></i> ❌ Incorrect. Correct: ${originalPair.definition}<br><b>${originalPair.word}</b> (${vocabInfo.en})<br>🇻🇳 ${vocabInfo.vn}<br>🔊 ${vocabInfo.ipa}<br>🔁 ${vocabInfo.syn}`; }
+                detailDiv.classList.add('show'); select.disabled = true;
+            });
+            submitBtn.innerText = "Matching Completed"; submitBtn.disabled = true; updateTotalScore();
+        };
+        matchCard.appendChild(submitBtn);
+        container.appendChild(matchCard);
+        renderMCQSection("🧩 PART 4: Phrase & Usage", part4Items, part1Items.length+part2Items.length+1);
+        updateTotalScore();
+    }
+
+    function updateTotalScore() {
+        const totalMatchScore = matchingSubmitted ? matchingScore : 0;
+        const totalCorrect = mcqCorrect + totalMatchScore;
+        document.getElementById('scoreDisplay').innerText = `${totalCorrect} / ${totalPossible}`;
+    }
+    function resetFullQuiz() {
+        part1Items.forEach(i => i.answered = false);
+        part2Items.forEach(i => i.answered = false);
+        part4Items.forEach(i => i.answered = false);
+        mcqCorrect = 0;
+        matchingSelections.fill("");
+        matchingSubmitted = false;
+        matchingScore = 0;
+        renderQuiz();
+    }
+    renderQuiz();
+    document.getElementById('resetQuizBtn').addEventListener('click', resetFullQuiz);
+</script>
+</body>
+</html>
